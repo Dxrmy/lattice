@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.kmric.lattice.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.kmric.lattice.LatticeMixinPlugin",
+  "client": [
+    "MinecraftServerPinMixin",
+    "SodiumWorkerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

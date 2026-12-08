@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "lattice",
+  "version": "1.1.0",
+  "name": "Lattice",
+  "description": "Dynamic Windows CPU-topology thread affinity optimizer. Automatically detects dual-CCD Ryzen (including X3D V-Cache preference) and Intel hybrid P/E-core topologies, pinning Render/Server threads to the primary L3/P-core cluster and Sodium/Distant Horizons workers to the secondary cluster.",
+  "authors": ["Dxrmy"],
+  "icon": "assets/lattice/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.kmric.lattice.LatticeClient"
+    ]
+  },
+  "mixins": [
+    "lattice.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=26.3"
+  }
+}
