@@ -1,6 +1,6 @@
 <div align="center">
 
-# Lattice
+<img width="100%" src="docs/banner.png" alt="Lattice Banner">
 
 <p><b>Lattice</b> is a client-side Fabric mod that dynamically detects your Windows CPU topology and pins the threads that matter to the right cores &mdash; primary L3/CCD cluster for render and server, secondary cluster for background workers.</p>
 
