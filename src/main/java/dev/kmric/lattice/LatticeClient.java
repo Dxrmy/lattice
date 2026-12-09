@@ -4,7 +4,9 @@ import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.util.Util;
 
 import java.lang.reflect.Field;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 public final class LatticeClient implements ClientModInitializer {
     @Override
@@ -31,13 +33,31 @@ public final class LatticeClient implements ClientModInitializer {
         watcher.start();
     }
 
+    private static void pinPool(Executor exec, String label) {
+        int count = Math.max(4, Runtime.getRuntime().availableProcessors());
+        CountDownLatch release = new CountDownLatch(1);
+        for (int i = 0; i < count; i++) {
+            exec.execute(() -> {
+                CpuTopology.pinCurrentThreadToWorkers(label);
+                try {
+                    release.await(150, TimeUnit.MILLISECONDS);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+        }
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } finally {
+            release.countDown();
+        }
+    }
+
     private static void pinVanillaBackgroundPool() {
         try {
-            Executor bg = Util.backgroundExecutor();
-            int count = Math.max(4, Runtime.getRuntime().availableProcessors());
-            for (int i = 0; i < count; i++) {
-                bg.execute(() -> CpuTopology.pinCurrentThreadToWorkers("Worker-Main"));
-            }
+            pinPool(Util.backgroundExecutor(), "Worker-Main");
         } catch (Throwable ignored) {}
     }
 
@@ -49,10 +69,7 @@ public final class LatticeClient implements ClientModInitializer {
                     Field f = cls.getField(fieldName);
                     Object obj = f.get(null);
                     if (obj instanceof Executor exec) {
-                        int count = Math.max(4, Runtime.getRuntime().availableProcessors());
-                        for (int i = 0; i < count; i++) {
-                            exec.execute(() -> CpuTopology.pinCurrentThreadToWorkers("C2ME"));
-                        }
+                        pinPool(exec, "C2ME");
                     }
                 } catch (NoSuchFieldException ignored) {}
             }

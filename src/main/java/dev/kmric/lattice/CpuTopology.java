@@ -119,7 +119,7 @@ public final class CpuTopology {
             if (buf == null) return result;
             long len = buf.byteSize();
             long pos = 0;
-            while (pos + 48 <= len) {
+            while (pos + 50 <= len) {
                 int rel = buf.get(ValueLayout.JAVA_INT, pos);
                 int size = buf.get(ValueLayout.JAVA_INT, pos + 4);
                 if (size <= 0 || pos + size > len) break;
@@ -182,14 +182,6 @@ public final class CpuTopology {
     public static void pinCurrentThreadToWorkers(String label) {
         if (!SUPPORTED || WORKER_MASK == 0L) return;
         pinCurrentThread(WORKER_MASK, label, "workers");
-    }
-
-    public static Runnable wrapWorkerRunnable(String label, Runnable original) {
-        if (original == null || !SUPPORTED || WORKER_MASK == 0L) return original;
-        return () -> {
-            pinCurrentThreadToWorkers(label);
-            original.run();
-        };
     }
 
     private static void pinCurrentThread(long mask, String label, String tier) {
