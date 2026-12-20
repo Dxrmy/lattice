@@ -1,4 +1,4 @@
-package dev.kmric.lattice;
+package dev.dxrmy.lattice;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.util.Util;

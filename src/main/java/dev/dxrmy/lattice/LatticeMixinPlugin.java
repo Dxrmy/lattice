@@ -1,4 +1,4 @@
-package dev.kmric.lattice;
+package dev.dxrmy.lattice;
 
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.tree.ClassNode;

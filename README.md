@@ -46,7 +46,7 @@
 - <code>CpuTopology</code> resolves <code>GetCurrentThread</code>, <code>SetThreadAffinityMask</code>, and <code>GetLogicalProcessorInformationEx</code> from <code>kernel32.dll</code> and stores the primary/worker affinity masks once at class-load.
 - <code>LatticeClient</code> pins the render thread immediately and schedules worker pinning at 3s and 12s (after Sodium/C2ME pools exist). <code>MinecraftServerPinMixin</code> pins the server thread at <code>runServer()</code> <code>HEAD</code>; <code>SodiumWorkerMixin</code> pins each <code>ChunkBuilder</code> worker.
 - <code>LatticeMixinPlugin</code> gates Sodium pinning on <code>sodium</code>; C2ME and vanilla pool pinning are reflective and fail silently when absent.
-- Self-test: <code>java -cp ... dev.kmric.lattice.CpuTopology</code> prints the detected topology description.
+- Self-test: <code>java -cp ... dev.dxrmy.lattice.CpuTopology</code> prints the detected topology description.
 - Targets <b>JDK 25</b> (FFM). No Gradle wrapper is committed; compile against the Minecraft <code>26.3</code> client jar, <code>fabric-loader</code>, and Mixin, then package <code>src/main/resources</code> plus the compiled classes into a jar.
 
 </details>

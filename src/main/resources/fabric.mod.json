@@ -9,7 +9,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.kmric.lattice.LatticeClient"
+      "dev.dxrmy.lattice.LatticeClient"
     ]
   },
   "mixins": [

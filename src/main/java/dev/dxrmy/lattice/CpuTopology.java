@@ -1,4 +1,4 @@
-package dev.kmric.lattice;
+package dev.dxrmy.lattice;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
